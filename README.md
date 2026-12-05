@@ -24,7 +24,7 @@ const options: Record<string, VGSOption> = {
 	VGS: { type: 'line',     name: "Shazbot", file: 'AUD_VGS.ogg', phrase: "Shazbot!" },
 	VGW: { type: 'line',     name: "Woohoo",  file: 'AUD_VGW.ogg', phrase: "Woohoo!"  },
 	VA:  { type: 'category', name: 'Attack'                                           },
-	VAA: { type: 'line',     name: "Attack",  file: 'AUD_VAA.ogg', phrase: "Attack!"  }
+	VAA: { type: 'line',     name: "Attack",  file: 'AUD_VAA.ogg', phrase: "Attack!"  },
 	// ...
 };
 
