@@ -90,7 +90,7 @@ export class VGS {
 		};
 		this.options = Object
 			.entries(this.config.options)
-			.map(([ command, option ]) => ({ command, option }));
+			.map(([ command, option ]) => ({ command: command.toUpperCase(), option }));
 	}
 
 	private allToUpperCase(value: string | string[]): string | string[] {
