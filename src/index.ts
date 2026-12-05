@@ -245,4 +245,19 @@ export class VGS {
 			(callback as VGSCallback<'options'>)(matches);
 		}
 	}
+
+	/**
+	 * Directly parse a VGS key sequence.
+	 * 
+	 * @param sequence The key sequence to parse.
+	 * @returns The matching VGS command, or `undefined` if there was no match.
+	 */
+	public parse(sequence: string): VGSMatch | undefined {
+		if (!sequence || typeof sequence !== 'string') return;
+		sequence = sequence.toUpperCase();
+		if (!this.isTriggerKey(sequence[0])) return;
+		const match = this.options.find(option => option.command === sequence);
+		if (match?.option.type !== 'line') return;
+		return this.unwrapOption(match);
+	}
 }

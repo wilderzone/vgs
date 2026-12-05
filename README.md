@@ -58,6 +58,16 @@ vgs.press('W');
 When the VGS finds a match, it will call your `'match'` callback so you can play the appropriate voice line.
 
 
+### Parsing
+
+Alternatively, you can directly parse a VGS key sequence into its matching VGS command with the `.parse` method.
+```ts
+const match = vgs.parse('VGW');
+```
+
+This simply returns a `VGSMatch` object, or `undefined` if no command matched the provided sequence. This method doesn't trigger any events.
+
+
 ### Configuration
 
 | Option     | Required | Default    | Description                                                                                                    |
@@ -73,6 +83,7 @@ When the VGS finds a match, it will call your `'match'` callback so you can play
 | Method     | Description                                                           |
 | :--------- | :-------------------------------------------------------------------- |
 | `on`       | Listen to VGS [events](#events).                                      |
+| `parse`    | Directly parse a VGS key sequence.                                    |
 | `press`    | Send a keypress to the VGS. Keys are case insensitive.                |
 | `cancel`   | Cancel the current VGS sequence.                                      |
 
